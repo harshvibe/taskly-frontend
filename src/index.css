@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
+
+/* Dark mode is a class on <html>, set by ThemeContext (and by the script in index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ----------
+   Components use semantic names (bg-surface, text-ink, border-line ...).
+   Dark mode only swaps the values below, so components rarely need dark: variants. */
+:root {
+  --canvas: #f1f4f7;
+  --surface: #ffffff;
+  --surface-2: #e9eef3;
+  --line: #dce3ea;
+  --ink: #0e1a2b;
+  --ink-2: #3a495b;
+  --muted: #586779;
+
+  --brand: #0f6b5e;
+  --brand-strong: #0a574c;
+  --brand-soft: #dcf0ec;
+  --brand-ink: #ffffff;
+
+  --info: #1d4ed8;
+  --info-soft: #e6eeff;
+  --warn: #8f3d08;
+  --warn-soft: #fdecc8;
+  --amber: #d98e04;
+  --danger: #be123c;
+  --danger-soft: #ffe3e9;
+  --success: #047857;
+  --success-soft: #d6f4e6;
+  --neutral: #435366;
+  --neutral-soft: #e8edf2;
+
+  /* the one bold surface: the completion card and the sign-in panel */
+  --hero: #0e1a2b;
+  --hero-ink: #eaf0f7;
+  --hero-muted: #a3b3c6;
+  --hero-line: #26364b;
+  --hero-accent: #4fd1b5;
+
+  --overlay: rgb(14 26 43 / 0.5);
+  --sh-card: 0 1px 2px rgb(14 26 43 / 0.05), 0 0 0 1px rgb(14 26 43 / 0.02);
+  --sh-lift: 0 10px 30px -12px rgb(14 26 43 / 0.28);
+  --sh-modal: 0 24px 60px -16px rgb(14 26 43 / 0.45);
+}
+
+.dark {
+  --canvas: #09101a;
+  --surface: #101a27;
+  --surface-2: #172335;
+  --line: #213047;
+  --ink: #e8eef5;
+  --ink-2: #b9c6d5;
+  --muted: #8b9cb0;
+
+  --brand: #3fc8ad;
+  --brand-strong: #6adcc5;
+  --brand-soft: #0f2d2d;
+  --brand-ink: #04211b;
+
+  --info: #9db9ff;
+  --info-soft: #172647;
+  --warn: #f6c453;
+  --warn-soft: #382a0a;
+  --amber: #f6c453;
+  --danger: #ff9bb0;
+  --danger-soft: #3d1522;
+  --success: #6ee7b7;
+  --success-soft: #0f3126;
+  --neutral: #b4c0ce;
+  --neutral-soft: #1c2938;
+
+  --hero: #0f2f33;
+  --hero-ink: #eaf5f3;
+  --hero-muted: #9cc0bd;
+  --hero-line: #1d4a4c;
+  --hero-accent: #5eead4;
+
+  --overlay: rgb(2 6 12 / 0.65);
+  --sh-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 0 0 1px rgb(255 255 255 / 0.02);
+  --sh-lift: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --sh-modal: 0 24px 60px -16px rgb(0 0 0 / 0.75);
+}
+
+@theme inline {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-amber: var(--amber);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-neutral: var(--neutral);
+  --color-neutral-soft: var(--neutral-soft);
+
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-muted: var(--hero-muted);
+  --color-hero-line: var(--hero-line);
+  --color-hero-accent: var(--hero-accent);
+  --color-overlay: var(--overlay);
+
+  --shadow-card: var(--sh-card);
+  --shadow-lift: var(--sh-lift);
+  --shadow-modal: var(--sh-modal);
+}
+
+/* Motion is used for responses to actions (opening, confirming) and one entrance: the completion ring. */
+@theme {
+  --animate-fade-in: fade-in 0.18s ease-out both;
+  --animate-pop: pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-toast: toast 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes toast {
+    from { opacity: 0; transform: translateX(16px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--canvas);
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  button, [role="button"], summary, select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 30%, transparent);
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
