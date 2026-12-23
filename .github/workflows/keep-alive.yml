@@ -1,0 +1,9 @@
+name: Keep backend on always
+on:
+  schedule:
+    - cron: '*/12 * * * *'
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s https://devtask-4.onrender.com/health
